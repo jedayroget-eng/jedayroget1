@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JedBet 1.0</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet"><style id="app-css">
+:root{--bg:#050706;--card:#0f1311;--card2:#151a17;--line:#223028;--txt:#f4f4f5;--mut:#9a9aa5;--gold:#22e07a;--gold2:#5cf59e;--yel:#f5c518;--red:#ff4d4f;--orange:#ff9f1a;--green:#22c55e;--blue:#60a5fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:Montserrat,system-ui,sans-serif;font-size:15px;line-height:1.4;min-height:100vh;background-image:radial-gradient(circle at 15% -10%,rgba(34,224,122,.14),transparent 45%),radial-gradient(circle at 100% 0,rgba(34,224,122,.07),transparent 40%)}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#0e9f4f);display:grid;place-items:center;color:#111;font-weight:900;font-size:20px;box-shadow:0 6px 20px rgba(34,224,122,.3)}
+.logo h1{font-size:22px;font-weight:900;letter-spacing:.5px}
+.logo h1 span{color:var(--gold)}
+.logo small{display:block;color:var(--mut);font-size:12px;font-weight:500}
+.bell{position:relative;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.bell:hover{border-color:var(--gold)}
+.bell .badge{position:absolute;top:-7px;right:-7px;background:var(--red);color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:11px;display:grid;place-items:center;padding:0 5px}
+.bell .badge[hidden]{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat .l{color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.stat .v{font-size:22px;font-weight:800;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat.g .v{color:var(--gold)}.stat.gr .v{color:var(--green)}.stat.r .v{color:var(--red)}
+.alerts{margin-bottom:16px;display:flex;flex-direction:column;gap:8px}
+.alert{display:flex;align-items:center;gap:12px;border-radius:14px;padding:12px 14px;border:1px solid;font-weight:600;font-size:14px}
+.alert .ic{font-size:20px}
+.alert.late{background:rgba(255,77,79,.1);border-color:rgba(255,77,79,.45)}
+.alert.today{background:rgba(255,159,26,.1);border-color:rgba(255,159,26,.45)}
+.alert.soon{background:rgba(245,197,24,.08);border-color:rgba(245,197,24,.4)}
+.alert b{font-weight:800}
+.alert .act{margin-left:auto}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h2{font-size:16px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.panel h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:0 0 6px;text-transform:uppercase;letter-spacing:.4px}
+.f{margin-bottom:14px}
+input,select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(34,224,122,.15)}
+.row2{display:grid;grid-template-columns:1fr 110px;gap:10px}
+.btn{border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;transition:.15s}
+.btn.pri{background:var(--gold);color:#111;width:100%}
+.btn.pri:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn.ghost:hover{border-color:var(--mut)}
+.btn.sm{padding:8px 12px;font-size:12px;border-radius:10px}
+.btn.danger{background:var(--red);color:#fff}
+.err{color:var(--red);font-size:13px;font-weight:600;margin:-4px 0 12px;min-height:0}
+.sep{height:1px;background:var(--line);margin:18px 0}
+.hint{color:var(--mut);font-size:12px;margin-top:8px}
+.lh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.lh h2{margin:0}
+.chips{display:flex;gap:6px}
+.chip{background:var(--card2);border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#111}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.casa{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--line)}
+.casa.late{border-left-color:var(--red)}.casa.today{border-left-color:var(--orange)}.casa.soon{border-left-color:var(--yel)}.casa.fine{border-left-color:var(--blue)}.casa.ok{border-left-color:var(--green)}
+.casa .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.casa .nm{font-weight:800;font-size:17px;word-break:break-word}
+.casa .val{font-size:22px;font-weight:900;color:var(--txt)}
+.casa .val small{font-size:12px;color:var(--mut);font-weight:600}
+.casa .meta{color:var(--mut);font-size:13px;font-weight:500}
+.pill{font-size:11px;font-weight:800;border-radius:99px;padding:5px 10px;white-space:nowrap;text-transform:uppercase;letter-spacing:.3px}
+.pill.late{background:rgba(255,77,79,.15);color:var(--red)}
+.pill.today{background:rgba(255,159,26,.15);color:var(--orange)}
+.pill.soon{background:rgba(245,197,24,.15);color:var(--yel)}
+.pill.fine{background:rgba(96,165,250,.13);color:var(--blue)}
+.pill.ok{background:rgba(34,197,94,.15);color:var(--green)}
+.casa .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.casa .acts .pay{background:var(--green);color:#06210f}
+.casa .acts .unpay{background:transparent;border:1px solid var(--line);color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:36px 10px;border:1px dashed var(--line);border-radius:16px}
+.empty b{display:block;color:var(--txt);font-size:16px;margin-bottom:4px}
+.foot{margin-top:22px;color:var(--mut);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sync{display:inline-flex;align-items:center;gap:6px}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--mut);display:inline-block}
+.sync.ok i{background:var(--green)}.sync.saving i{background:var(--gold)}.sync.err i{background:var(--red)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);opacity:0;background:#222228;border:1px solid var(--gold);color:var(--txt);padding:12px 18px;border-radius:14px;font-weight:600;font-size:14px;transition:.25s;z-index:50;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal.show{display:flex}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:380px;width:100%}
+.modal h3{font-size:18px;margin-bottom:8px}
+.modal p{color:var(--mut);margin-bottom:18px}
+.modal .bts{display:flex;gap:8px;justify-content:flex-end}
+.wrap{padding-bottom:130px}
+.stat .v.s{font-size:16px;line-height:1.3;white-space:normal}
+.stat .v.s small{display:block;color:var(--mut);font-size:12px;font-weight:600}
+.calp{margin-top:16px}
+.calh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.calh h2{margin:0}
+.nav{display:flex;align-items:center;gap:8px}
+.nav .mn{font-weight:800;min-width:150px;text-align:center}
+.nav button{width:36px;height:36px;border-radius:10px;background:var(--card2);border:1px solid var(--line);color:var(--txt);font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.nav button:hover{border-color:var(--gold)}
+.msum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.msum div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.msum span{display:block;color:var(--mut);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.msum b{font-size:17px;font-weight:800}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .wd{color:var(--mut);font-size:11px;font-weight:800;text-transform:uppercase;text-align:center;padding:4px 0}
+.cal .d{background:var(--card2);border:1px solid var(--line);border-radius:10px;min-height:86px;padding:6px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.cal .d.blank{background:transparent;border-color:transparent}
+.cal .d.today{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.cal .d .n{font-size:12px;font-weight:800;color:var(--mut)}
+.cal .d.today .n{color:var(--gold)}
+.ev{font-size:11px;font-weight:700;border-radius:6px;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}
+.ev.late{background:rgba(255,77,79,.18);color:#ff8a8b}.ev.today{background:rgba(255,159,26,.18);color:#ffbf66}.ev.soon{background:rgba(245,197,24,.16);color:var(--yel)}.ev.fine{background:rgba(96,165,250,.15);color:#93c5fd}.ev.ok{background:rgba(34,224,122,.16);color:var(--gold)}
+.dots{display:none;gap:3px;flex-wrap:wrap}
+.dots i{width:7px;height:7px;border-radius:50%;display:block}
+.dots i.late{background:var(--red)}.dots i.today{background:var(--orange)}.dots i.soon{background:var(--yel)}.dots i.fine{background:var(--blue)}.dots i.ok{background:var(--gold)}
+.agenda{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+.agenda h3{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.ag{display:grid;grid-template-columns:52px 1fr auto auto;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.ag .dd{font-weight:900;font-size:18px;text-align:center;line-height:1}
+.ag .dd small{display:block;font-size:10px;color:var(--mut);font-weight:700}
+.ag .nm{font-weight:700;word-break:break-word}
+.ag .nm small{display:block;color:var(--mut);font-weight:600;font-size:12px}
+.ag .vl{font-weight:800;white-space:nowrap}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;color:var(--mut);font-size:12px;font-weight:600}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(5,7,6,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(34,224,122,.4);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bottom .in{max-width:1080px;margin:0 auto}
+.bottom .tot{display:flex;justify-content:space-between;gap:12px;align-items:flex-end}
+.bottom .tot div span{display:block;color:var(--mut);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.bottom .tot b{font-size:20px;font-weight:900}
+.bottom .tot .rec b{color:var(--gold)}
+.bottom .tot .fal{text-align:right}
+.bottom .tot .fal b{color:var(--txt)}
+.bottom .mid{text-align:center;color:var(--mut);font-size:12px;font-weight:700}
+.bottom .mid b{display:block;color:var(--txt);font-size:15px}
+.bar{height:8px;background:var(--card2);border-radius:99px;margin-top:8px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#0e9f4f,var(--gold));border-radius:99px;transition:width .4s}
+.toast{bottom:118px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.cal .ev{display:none}.dots{display:flex}.cal .d{min-height:54px;padding:5px}.cal{gap:4px}.msum b{font-size:14px}.ag{grid-template-columns:44px 1fr auto}.ag .vl{display:none}.bottom .mid{display:none}.bottom .tot b{font-size:17px}}
+@media (max-width:420px){.stat .v{font-size:18px}.logo h1{font-size:19px}.bell .txt{display:none}.alert{flex-wrap:wrap}.alert .act{margin-left:0}}
+</style></head><body><div id="app"></div><script id="app-data" type="application/json">{"v":1,"updatedAt":0,"aviso":3,"casas":[]}</script><script id="app-js">
+(function(){
+var HEAD='<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JedBet 1.0</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">';
+var LS='jedbet_state_v1', NK='jedbet_notified_v1';
+var state;
+try{state=JSON.parse(document.getElementById('app-data').textContent)}catch(e){state=null}
+if(!state||typeof state!=='object')state={v:1,updatedAt:0,aviso:3,casas:[]};
+try{var loc=JSON.parse(localStorage.getItem(LS)||'null');if(loc&&loc.casas&&(loc.updatedAt||0)>(state.updatedAt||0))state=loc}catch(e){}
+if(!Array.isArray(state.casas))state.casas=[];
+if(!state.aviso)state.aviso=3;
+var artifact=null,saveTimer=null,editingId=null,filtro='todas',pendingDelete=null;
+
+function $(id){return document.getElementById(id)}
+function brl(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function today(){var d=new Date();d.setHours(0,0,0,0);return d}
+function mkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function dim(y,m){return new Date(y,m+1,0).getDate()}
+function dueIn(c,y,m){return new Date(y,m,Math.min(c.dia,dim(y,m)))}
+function fmt(d){return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
+function mesNome(d){var s=d.toLocaleDateString('pt-BR',{month:'long'});return s.charAt(0).toUpperCase()+s.slice(1)}
+function plural(n,a,b){return n+' '+(n===1?a:b)}
+
+function status(c){
+  var t=today(),k=mkey(t),due=dueIn(c,t.getFullYear(),t.getMonth());
+  var paid=!!(c.pagos&&c.pagos[k]);
+  var diff=Math.round((due-t)/864e5);
+  if(paid){var nx=dueIn(c,t.getFullYear(),t.getMonth()+1);return{cls:'ok',label:'Pago',sub:'Próximo vencimento: '+fmt(nx),diff:diff,paid:true,order:4,due:due}}
+  if(diff<0)return{cls:'late',label:'Atrasado há '+plural(-diff,'dia','dias'),sub:'Venceu em '+fmt(due),diff:diff,order:0,due:due}
+  if(diff===0)return{cls:'today',label:'Vence hoje',sub:'Vencimento: '+fmt(due),diff:0,order:1,due:due}
+  if(diff<=state.aviso)return{cls:'soon',label:'Vence em '+plural(diff,'dia','dias'),sub:'Vencimento: '+fmt(due),diff:diff,order:2,due:due}
+  return{cls:'fine',label:'Em dia',sub:'Vencimento: '+fmt(due),diff:diff,order:3,due:due}
+}
+function alerts(){
+  return state.casas.map(function(c){return{c:c,s:status(c)}}).filter(function(x){return x.s.order<=2}).sort(function(a,b){return a.s.order-b.s.order||a.s.diff-b.s.diff});
+}
+
+function shell(){
+  $('app').innerHTML=
+  '<div class="wrap">'+
+  '<header><div class="logo"><div class="mark">J</div><div><h1>Jed<span>Bet</span> 1.0</h1><small>Controle de pagamentos dos CRMs</small></div></div>'+
+  '<button class="bell" id="bell" type="button">🔔 <span class="txt" id="bellTxt">Ativar notificações</span><span class="badge" id="badge" hidden>0</span></button></header>'+
+  '<div class="stats" id="stats"></div>'+
+  '<div class="alerts" id="alerts"></div>'+
+  '<div class="grid">'+
+   '<div class="panel"><h2><span class="dot"></span><span id="formTitle">Cadastrar casa</span></h2>'+
+    '<form id="form" autocomplete="off">'+
+     '<div class="f"><label for="nome">Nome da casa</label><input id="nome" maxlength="60" placeholder="Ex.: GanheBet"></div>'+
+     '<div class="row2"><div class="f"><label for="valor">Valor mensal (R$)</label><input id="valor" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></div>'+
+     '<div class="f"><label for="dia">Dia venc.</label><input id="dia" type="number" inputmode="numeric" min="1" max="31" placeholder="10"></div></div>'+
+     '<div class="err" id="err"></div>'+
+     '<button class="btn pri" type="submit" id="submitBtn">Cadastrar casa</button>'+
+     '<button class="btn ghost" type="button" id="cancelEdit" style="width:100%;margin-top:8px;display:none">Cancelar edição</button>'+
+    '</form>'+
+    '<div class="sep"></div>'+
+    '<div class="f"><label for="aviso">Avisar com antecedência de</label><select id="aviso">'+
+     [1,2,3,5,7,10].map(function(n){return '<option value="'+n+'">'+plural(n,'dia','dias')+'</option>'}).join('')+
+    '</select><div class="hint">Os avisos aparecem aqui no app e, se você ativar, como notificação do navegador sempre que o JedBet estiver aberto.</div></div>'+
+   '</div>'+
+   '<div class="panel"><div class="lh"><h2><span class="dot"></span>Minhas casas</h2><div class="chips" id="chips">'+
+    '<button class="chip on" data-f="todas" type="button">Todas</button><button class="chip" data-f="pend" type="button">A receber</button><button class="chip" data-f="pagas" type="button">Pagas</button></div></div>'+
+    '<div class="list" id="list"></div></div>'+
+  '</div>'+
+  '<div class="panel calp"><div class="calh"><h2><span class="dot"></span>Prévia do mês</h2>'+
+   '<div class="nav"><button type="button" id="calPrev" aria-label="Mês anterior">‹</button><span class="mn" id="calName"></span><button type="button" id="calNext" aria-label="Próximo mês">›</button></div></div>'+
+   '<div class="msum" id="msum"></div>'+
+   '<div class="cal" id="cal"></div>'+
+   '<div class="legend"><span><i style="background:var(--gold)"></i>Pago</span><span><i style="background:var(--red)"></i>Atrasado</span><span><i style="background:var(--orange)"></i>Vence hoje</span><span><i style="background:var(--yel)"></i>Vence logo</span><span><i style="background:var(--blue)"></i>A vencer</span></div>'+
+   '<div class="agenda" id="agenda"></div>'+
+  '</div>'+
+  '<div class="foot"><span class="sync" id="sync"><i></i><span>Carregando…</span></span><span>JedBet 1.0</span></div>'+
+  '</div>'+
+  '<div class="bottom"><div class="in"><div class="tot"><div class="rec"><span id="botRecL">Recebido</span><b id="botRec">R$ 0,00</b></div>'+
+   '<div class="mid"><span id="botPct">0% recebido</span><b id="botTot">de R$ 0,00</b></div>'+
+   '<div class="fal"><span>Falta receber</span><b id="botFal">R$ 0,00</b></div></div><div class="bar"><i id="botBar" style="width:0%"></i></div></div></div>'+
+  '<div class="toast" id="toast"></div>'+
+  '<div class="modal" id="modal"><div class="box"><h3>Excluir casa?</h3><p id="modalTxt"></p><div class="bts"><button class="btn ghost" type="button" id="mNo">Cancelar</button><button class="btn danger" type="button" id="mYes">Excluir</button></div></div></div>';
+  $('aviso').value=String(state.aviso);
+  bind();
+}
+
+function renderDynamic(){
+  var t=today(),k=mkey(t),total=0,rec=0,al=alerts();
+  state.casas.forEach(function(c){total+=Number(c.valor)||0;if(c.pagos&&c.pagos[k])rec+=Number(c.valor)||0});
+  var prox=state.casas.map(function(c){return{c:c,s:status(c)}}).filter(function(x){return !x.s.paid&&x.s.diff>=0}).sort(function(a,b){return a.s.diff-b.s.diff})[0];
+  $('stats').innerHTML=
+   '<div class="stat g"><div class="l">Total mensal</div><div class="v">'+brl(total)+'</div></div>'+
+   '<div class="stat"><div class="l">Casas ativas</div><div class="v">'+state.casas.length+'</div></div>'+
+   '<div class="stat"><div class="l">Próximo vencimento</div><div class="v s">'+(prox?esc(prox.c.nome)+'<small>'+fmt(prox.s.due)+' · '+brl(prox.c.valor)+'</small>':'—')+'</div></div>'+
+   '<div class="stat '+(al.length?'r':'')+'"><div class="l">Alertas</div><div class="v">'+al.length+'</div></div>';
+  $('botRecL').textContent='Recebido em '+mesNome(t);
+  $('botRec').textContent=brl(rec);$('botFal').textContent=brl(total-rec);$('botTot').textContent='de '+brl(total);
+  var pct=total?Math.round(rec/total*100):0;$('botPct').textContent=pct+'% recebido';$('botBar').style.width=pct+'%';
+  renderCal();
+  $('alerts').innerHTML=al.map(function(x){
+    var ic=x.s.cls==='late'?'🚨':x.s.cls==='today'?'⏰':'🔔';
+    return '<div class="alert '+x.s.cls+'"><span class="ic">'+ic+'</span><span><b>'+esc(x.c.nome)+'</b> · '+esc(x.s.label)+' · '+brl(x.c.valor)+'</span><button class="btn sm ghost act" type="button" data-pay="'+x.c.id+'">Marcar como pago</button></div>';
+  }).join('');
+  var b=$('badge');b.textContent=al.length;b.hidden=!al.length;
+  var items=state.casas.map(function(c){return{c:c,s:status(c)}}).filter(function(x){return filtro==='todas'||(filtro==='pagas'?x.s.paid:!x.s.paid)})
+   .sort(function(a,b){return a.s.order-b.s.order||a.s.due-b.s.due||a.c.nome.localeCompare(b.c.nome)});
+  if(!state.casas.length){$('list').innerHTML='<div class="empty" style="grid-column:1/-1"><b>Nenhuma casa cadastrada</b>Use o formulário para cadastrar a primeira casa.</div>';}
+  else if(!items.length){$('list').innerHTML='<div class="empty" style="grid-column:1/-1"><b>Nada por aqui</b>Nenhuma casa neste filtro.</div>';}
+  else $('list').innerHTML=items.map(function(x){var c=x.c,s=x.s;
+    return '<div class="casa '+s.cls+'"><div class="top"><div class="nm">'+esc(c.nome)+'</div><span class="pill '+s.cls+'">'+esc(s.label)+'</span></div>'+
+    '<div class="val">'+brl(c.valor)+' <small>/mês</small></div>'+
+    '<div class="meta">Todo dia '+c.dia+' · '+esc(s.sub)+'</div>'+
+    '<div class="acts">'+(s.paid?'<button class="btn sm unpay" type="button" data-unpay="'+c.id+'">Desfazer pagamento</button>':'<button class="btn sm pay" type="button" data-pay="'+c.id+'">✓ Recebi</button>')+
+    '<button class="btn sm ghost" type="button" data-edit="'+c.id+'">Editar</button><button class="btn sm ghost" type="button" data-del="'+c.id+'">Excluir</button></div></div>';
+  }).join('');
+  updateBell();
+}
+
+var calY=today().getFullYear(),calM=today().getMonth();
+function monthItems(y,m){
+  var k=mkey(new Date(y,m,1)),t=today();
+  return state.casas.map(function(c){
+    var d=dueIn(c,y,m),paid=!!(c.pagos&&c.pagos[k]),diff=Math.round((d-t)/864e5);
+    var cls=paid?'ok':diff<0?'late':diff===0?'today':diff<=state.aviso?'soon':'fine';
+    var lab=paid?'Pago':diff<0?'Atrasado':diff===0?'Vence hoje':diff<=state.aviso?'Vence em '+plural(diff,'dia','dias'):'A vencer';
+    return{c:c,d:d,paid:paid,cls:cls,lab:lab,k:k};
+  }).sort(function(a,b){return a.d-b.d||a.c.nome.localeCompare(b.c.nome)});
+}
+function renderCal(){
+  var t=today(),items=monthItems(calY,calM),first=new Date(calY,calM,1),n=dim(calY,calM);
+  $('calName').textContent=mesNome(first)+' '+calY;
+  var tot=0,rec=0;items.forEach(function(x){tot+=Number(x.c.valor)||0;if(x.paid)rec+=Number(x.c.valor)||0});
+  $('msum').innerHTML='<div><span>Previsto no mês</span><b>'+brl(tot)+'</b></div><div><span>Recebido</span><b style="color:var(--gold)">'+brl(rec)+'</b></div><div><span>Falta receber</span><b>'+brl(tot-rec)+'</b></div>';
+  var byDay={};items.forEach(function(x){var dd=x.d.getDate();(byDay[dd]=byDay[dd]||[]).push(x)});
+  var h=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(function(w){return '<div class="wd">'+w+'</div>'}).join('');
+  for(var i=0;i<first.getDay();i++)h+='<div class="d blank"></div>';
+  for(var dd=1;dd<=n;dd++){
+    var isT=calY===t.getFullYear()&&calM===t.getMonth()&&dd===t.getDate(),evs=byDay[dd]||[];
+    h+='<div class="d'+(isT?' today':'')+'"><span class="n">'+dd+'</span>'+
+      evs.map(function(x){return '<div class="ev '+x.cls+'" title="'+esc(x.c.nome+' · '+brl(x.c.valor)+' · '+x.lab)+'">'+esc(x.c.nome)+'</div>'}).join('')+
+      (evs.length?'<div class="dots">'+evs.map(function(x){return '<i class="'+x.cls+'"></i>'}).join('')+'</div>':'')+'</div>';
+  }
+  $('cal').innerHTML=h;
+  $('agenda').innerHTML=items.length?'<h3>Agenda do mês</h3>'+items.map(function(x){
+    return '<div class="ag"><div class="dd">'+String(x.d.getDate()).padStart(2,'0')+'<small>'+esc(x.d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''))+'</small></div>'+
+    '<div class="nm">'+esc(x.c.nome)+'<small>'+brl(x.c.valor)+'</small></div>'+
+    '<span class="pill '+x.cls+'">'+esc(x.lab)+'</span><span class="vl">'+
+    (x.paid?'<button class="btn sm unpay ghost" type="button" data-munpay="'+x.c.id+'|'+x.k+'">Desfazer</button>':'<button class="btn sm pri" style="width:auto" type="button" data-mpay="'+x.c.id+'|'+x.k+'">✓ Recebi</button>')+'</span></div>';
+  }).join(''):'<div class="empty"><b>Sem vencimentos</b>Cadastre uma casa para ver a prévia do mês.</div>';
+}
+
+function find(id){for(var i=0;i<state.casas.length;i++)if(state.casas[i].id===id)return state.casas[i];return null}
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show')},3200)}
+function setSync(kind){
+  var el=$('sync');if(!el)return;
+  var map={ok:['ok','Dados salvos no app'],saving:['saving','Salvando…'],local:['','Salvo neste navegador'],ro:['err','Somente leitura: você não pode editar este app'],err:['err','Erro ao salvar. Tente de novo.'],conflict:['saving','Atualizado em outra aba, recarregando…']};
+  var m=map[kind]||map.local;el.className='sync '+m[0];el.querySelector('span').textContent=m[1];
+}
+
+function buildDoc(){
+  var css=$('app-css').textContent,js=$('app-js').textContent;
+  var data=JSON.stringify(state).replace(/</g,'\\u003c');
+  return '<!DOCTYPE html>\n<html lang="pt-BR"><head>'+HEAD+'<style id="app-css">'+css+'</style></head><body><div id="app"></div><script id="app-data" type="application/json">'+data+'<\/script><script id="app-js">'+js+'<\/script></body></html>';
+}
+function save(){
+  state.updatedAt=Date.now();
+  try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}
+  renderDynamic();
+  if(!artifact){setSync('local');return}
+  setSync('saving');
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(function(){
+    artifact.publish(buildDoc()).then(function(){setSync('ok')}).catch(function(e){
+      var m=String(e&&(e.code||e.name||e.message)||e);
+      if(/not_granted|not_writer/.test(m))setSync('ro');else if(/conflict/.test(m))setSync('conflict');else setSync('err');
+    });
+  },800);
+}
+
+function resetForm(){editingId=null;$('form').reset();$('formTitle').textContent='Cadastrar casa';$('submitBtn').textContent='Cadastrar casa';$('cancelEdit').style.display='none';$('err').textContent=''}
+
+function bind(){
+  $('form').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var nome=$('nome').value.trim(),valor=parseFloat(String($('valor').value).replace(',','.')),dia=parseInt($('dia').value,10);
+    if(!nome){$('err').textContent='Informe o nome da casa.';return}
+    if(!(valor>=0)||isNaN(valor)){$('err').textContent='Informe um valor mensal válido.';return}
+    if(!(dia>=1&&dia<=31)){$('err').textContent='O dia de vencimento deve ser de 1 a 31.';return}
+    valor=Math.round(valor*100)/100;
+    if(editingId){var c=find(editingId);if(c){c.nome=nome;c.valor=valor;c.dia=dia}toast('Casa atualizada!')}
+    else{state.casas.push({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome:nome,valor:valor,dia:dia,pagos:{}});toast(nome+' cadastrada!')}
+    resetForm();save();notify(false);
+  });
+  $('cancelEdit').addEventListener('click',resetForm);
+  $('aviso').addEventListener('change',function(){state.aviso=parseInt(this.value,10)||3;save()});
+  $('chips').addEventListener('click',function(ev){var b=ev.target.closest('[data-f]');if(!b)return;filtro=b.getAttribute('data-f');
+    [].forEach.call(this.querySelectorAll('.chip'),function(x){x.classList.toggle('on',x===b)});renderDynamic()});
+  $('app').addEventListener('click',function(ev){
+    var el=ev.target.closest('[data-pay],[data-unpay],[data-edit],[data-del],[data-mpay],[data-munpay]');if(!el)return;
+    var k=mkey(today()),c;
+    if(el.hasAttribute('data-mpay')||el.hasAttribute('data-munpay')){
+      var parts=(el.getAttribute('data-mpay')||el.getAttribute('data-munpay')).split('|');c=find(parts[0]);if(!c)return;c.pagos=c.pagos||{};
+      if(el.hasAttribute('data-mpay')){c.pagos[parts[1]]=true;toast('Pagamento de '+c.nome+' registrado ✓')}else{delete c.pagos[parts[1]];toast('Pagamento desfeito')}
+      save();return;
+    }
+    if(el.hasAttribute('data-pay')){c=find(el.getAttribute('data-pay'));if(!c)return;c.pagos=c.pagos||{};c.pagos[k]=true;toast('Pagamento de '+c.nome+' registrado ✓');save()}
+    else if(el.hasAttribute('data-unpay')){c=find(el.getAttribute('data-unpay'));if(!c)return;if(c.pagos)delete c.pagos[k];toast('Pagamento desfeito');save()}
+    else if(el.hasAttribute('data-edit')){c=find(el.getAttribute('data-edit'));if(!c)return;editingId=c.id;$('nome').value=c.nome;$('valor').value=c.valor;$('dia').value=c.dia;
+      $('formTitle').textContent='Editar casa';$('submitBtn').textContent='Salvar alterações';$('cancelEdit').style.display='block';$('err').textContent='';
+      $('nome').focus();try{$('form').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}}
+    else if(el.hasAttribute('data-del')){c=find(el.getAttribute('data-del'));if(!c)return;pendingDelete=c.id;$('modalTxt').textContent='A casa "'+c.nome+'" e o histórico de pagamentos dela serão apagados.';$('modal').classList.add('show')}
+  });
+  $('mNo').addEventListener('click',function(){pendingDelete=null;$('modal').classList.remove('show')});
+  $('modal').addEventListener('click',function(ev){if(ev.target===this){pendingDelete=null;this.classList.remove('show')}});
+  $('mYes').addEventListener('click',function(){
+    if(pendingDelete){state.casas=state.casas.filter(function(c){return c.id!==pendingDelete});if(editingId===pendingDelete)resetForm();toast('Casa excluída');save()}
+    pendingDelete=null;$('modal').classList.remove('show');
+  });
+  $('bell').addEventListener('click',askNotif);
+  $('calPrev').addEventListener('click',function(){calM--;if(calM<0){calM=11;calY--}renderCal()});
+  $('calNext').addEventListener('click',function(){calM++;if(calM>11){calM=0;calY++}renderCal()});
+}
+
+function notifState(){try{return('Notification' in window)?Notification.permission:'unsupported'}catch(e){return'unsupported'}}
+function updateBell(){var p=notifState(),t=$('bellTxt');if(!t)return;t.textContent=p==='granted'?'Notificações ativas':'Ativar notificações'}
+function askNotif(){
+  var p=notifState();
+  if(p==='unsupported'){toast('Notificações não disponíveis aqui. Os avisos aparecem dentro do app.');return}
+  if(p==='granted'){notify(true);var n=alerts().length;toast(n?'Avisos enviados ('+n+').':'Notificações ativas. Nenhum vencimento próximo.');return}
+  try{
+    var r=Notification.requestPermission(function(x){done(x)});
+    if(r&&r.then)r.then(done).catch(function(){done('denied')});
+  }catch(e){done('denied')}
+  function done(x){if(done.d)return;done.d=1;updateBell();
+    if(x==='granted'){toast('Notificações ativadas!');notify(true)}
+    else toast('O navegador bloqueou as notificações. Os avisos continuam aparecendo aqui no app.')}
+}
+function notify(force){
+  if(notifState()!=='granted')return;
+  var al=alerts();if(!al.length)return;
+  var day=new Date().toDateString(),seen={};
+  try{seen=JSON.parse(localStorage.getItem(NK)||'{}')}catch(e){}
+  if(seen.day!==day)seen={day:day,ids:[]};
+  al.forEach(function(x){
+    var key=x.c.id+':'+x.s.cls;
+    if(!force&&seen.ids.indexOf(key)>=0)return;
+    try{new Notification('JedBet 1.0 · '+x.c.nome,{body:x.s.label+' · '+brl(x.c.valor),tag:'jedbet-'+x.c.id})}catch(e){}
+    if(seen.ids.indexOf(key)<0)seen.ids.push(key);
+  });
+  try{localStorage.setItem(NK,JSON.stringify(seen))}catch(e){}
+}
+
+shell();renderDynamic();setSync('local');
+var al0=alerts();
+if(al0.length)setTimeout(function(){toast('⚠️ '+plural(al0.length,'casa precisa','casas precisam')+' de atenção: vencimento próximo ou atrasado.')},500);
+notify(false);
+setInterval(function(){renderDynamic();notify(false)},30*60*1000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){renderDynamic();notify(false)}});
+
+var tries=0;
+(function connect(){
+  if(window.claude&&typeof window.claude.use==='function'){
+    window.claude.use('artifact').then(function(a){artifact=a;setSync(a?'ok':'local')}).catch(function(){setSync('local')});
+  }else if(tries++<20)setTimeout(connect,250);
+})();
+})();
+</script></body></html>
